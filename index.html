@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(255, 105, 180, 0.4);
+      z-index: 2;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 20px rgba(255,105,180,0.2); }
+      to { box-shadow: 0 0 50px rgba(255,105,180,0.6); }
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .typing {
+      font-size: 18px;
+      color: #ffb6c1;
+      height: 24px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: #ff4b5c;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background: #ff1e38;
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: #444;
+      color: white;
+      position: relative;
+    }
+
+    /* Hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 1; }
+    }
+
+    /* Love Letter Popup */
+    .letter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: black;
+      padding: 25px;
+      border-radius: 15px;
+      width: 300px;
+      display: none;
+      z-index: 5;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      from { transform: translate(-50%, -50%) scale(0.5); }
+      to { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4b7b6c9d8f.mp3?filename=romantic-love-11786.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container" id="mainBox">
+  <h1>JENNY 💖</h1>
+  <div class="typing" id="typing"></div>
+  <h1>Will you be my Valentine? 💕</h1>
+
+  <button id="yesBtn" onclick="sayYes()">YES 🥰</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+</div>
+
+<div class="letter" id="letter">
+  <h3>💌 My Love</h3>
+  <p>
+    You are the most beautiful part of my life ❤️<br>
+    Thank you for saying YES 🥰
+  </p>
+</div>
+
+<script>
+  // Typing animation
+  const text = "I have something special to ask you...";
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 70);
+    }
+  }
+  type();
+
+  function sayYes() {
+    document.getElementById("mainBox").innerHTML =
+      "<h1>I knew it 🥰💖</h1><p>You are my forever ❤️</p>";
+    document.getElementById("letter").style.display = "block";
+    startFireworks();
+  }
+
+  function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHeart, 300);
+
+  // Fireworks
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function startFireworks() {
+    setInterval(() => {
+      for (let j = 0; j < 20; j++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          dx: (Math.random() - 0.5) * 6,
+          dy: (Math.random() - 0.5) * 6,
+          life: 100
+        });
+      }
+    }, 500);
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, index) => {
+      p.x += p.dx;
+      p.y += p.dy;
+      p.life--;
+      ctx.fillStyle = "pink";
+      ctx.fillRect(p.x, p.y, 3, 3);
+      if (p.life <= 0) particles.splice(index, 1);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
